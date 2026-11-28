@@ -7,19 +7,49 @@
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+FUNCTION move (input_direction, current_room)
 
-# TODO 2: Prompt for and receive the player's movement command.
+  Display "You chose to move" input_direction
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+  If input_direction is an available direction in current_room:
+    SET current_room to the room connected in input_dirction
+    Display "You have entered" current room
+  Else:
+    Display input_direction "is not available, please choose a different direction"
+    Display available exits from current_room
+  END IF
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+  RETURN current_room
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+END FUNCTION
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+SET current_room to "Entrance Hall."
+SET inventory to an empty list.
+
+WHILE current_room is not "Throne Room":
+  DISPLAY current_room
+  DISPLAY inventory
+  DISPLAY "Enter a command (go North, South, East, West or get item)"
+  INPUT player_command
+
+  IF player_command begins with "go":
+    SET input_direction to the direction entered
+    SET current room as the new room entered 
+
+  ELSE IF player_command begins with "get":
+    CALL item collection process
+    UPDATE inventory with result
+
+  ELSE:
+    DISPLAY "Invalid command"
+  END IF
+
+END WHILE
+
+IF inventory contains all six items:
+  DISPLAY "You have defeated Thalrick and saved the kingdom from his curse!"
+ELSE:
+  DISPLAY "Thalrik has defeated you, dooming Dawnreach to an endless night."
+END IF
+
+END GAME
