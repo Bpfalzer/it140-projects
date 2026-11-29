@@ -7,26 +7,39 @@
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, SET, ADD, or similar terms.
 
-START get_item
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+FUNCTION get_item(item, current_room, inventory)
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+    IF item is already in inventory:
+        DISPLAY "You have already collected" item 
 
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
+    ELSE IF item is available in current_room:
+        ADD item to inventory
+        DISPLAY "You have collected" item
+        DISPLAY updated inventory
 
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
+    ELSE:
+        DISPLAY item "is not available in this room"
 
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
+    END IF 
 
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
+    RETURN inventory
+
+END FUNCTION
+
+# item collection in main gameplay loop
+
+DISPLAY "Enter your command"
+INPUT player_command
+
+IF player command begins with "get":
+    SET item to the item name entered 
+    CALL get_item(item, current_room, inventory)
+    SET inventory to the returned inventory
+END IF 
 
 END get_item
+Continue main gameplay loop
 
 
 # References
