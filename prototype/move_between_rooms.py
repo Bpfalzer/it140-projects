@@ -10,7 +10,7 @@ rooms = {
 
 
 # TODO: Set the player's starting room for the simplified prototype.
-currernt_room = "Great Hall"
+current_room = "Great Hall"
 
 print("Welcome to the Text Adventure Game!")
 print("Enter 'go north', 'go south', 'go east', or 'go west' to move.")
