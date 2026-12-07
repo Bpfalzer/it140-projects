@@ -14,7 +14,7 @@ currernt_room = "Great Hall"
 
 print("Welcome to the Text Adventure Game!")
 print("Enter 'go north', 'go south', 'go east', or 'go west' to move.")
-Print("Enter 'exit' to quit the game.")
+print("Enter 'exit' to quit the game.")
 
 #   5. Continue until the required exit condition is reached.
 while current_room != "exit":
