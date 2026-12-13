@@ -1,6 +1,6 @@
 """Project Two starter for the student's text-based adventure game."""
 
-# TODO: Add the full-name comment required by Project Two directions.
+# Bryce Pfalzer
 
 
 def show_instructions():
